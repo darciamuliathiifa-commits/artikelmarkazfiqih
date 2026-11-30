@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Trash2, Check, X } from "lucide-react";
 
@@ -17,6 +17,7 @@ import {
 import { formatDate } from "@/lib/format";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { getAllCommentsForAdmin } from "@/db/queries/comments";
+import { markNotificationsRead } from "@/lib/admin-notifications";
 
 type CommentRow = Awaited<ReturnType<typeof getAllCommentsForAdmin>>[number];
 
@@ -55,6 +56,12 @@ export function CommentListTable({
   const [error, setError] = useState("");
   const [confirmTarget, setConfirmTarget] = useState<CommentRow | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  // Membuka halaman ini = komentar baru sudah dilihat. Label "Baru" tetap
+  // tampil sampai halaman dimuat ulang supaya admin tahu mana yang baru.
+  useEffect(() => {
+    markNotificationsRead("comments");
+  }, []);
 
   const handleApprovalChange = async (id: string, isApproved: boolean) => {
     const previous = items;
@@ -122,6 +129,7 @@ export function CommentListTable({
                     <span className="font-medium text-foreground">
                       {item.name}
                     </span>
+                    {!item.isRead && <Badge className="ml-2 align-middle">Baru</Badge>}
                     <span className="block truncate text-xs text-muted-foreground">
                       {item.email}
                     </span>
@@ -185,6 +193,7 @@ export function CommentListTable({
                       <span className="font-medium text-foreground">
                         {item.name}
                       </span>
+                      {!item.isRead && <Badge className="ml-2 align-middle">Baru</Badge>}
                       <span className="block text-xs text-muted-foreground">
                         {item.email}
                       </span>

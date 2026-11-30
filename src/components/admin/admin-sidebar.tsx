@@ -25,16 +25,25 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
 import { authClient, useSession } from "@/lib/auth-client";
+import {
+  useAdminNotifications,
+  type AdminNotificationCounts,
+} from "@/lib/admin-notifications";
 
-const navItems = [
+const navItems: {
+  label: string;
+  href: string;
+  icon: typeof LayoutDashboard;
+  badge?: keyof AdminNotificationCounts;
+}[] = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Artikel", href: "/admin/artikel", icon: Newspaper },
   { label: "Tanya Jawab", href: "/admin/tanya-jawab", icon: MessagesSquare },
-  { label: "Pertanyaan Masuk", href: "/admin/pertanyaan", icon: Inbox },
+  { label: "Pertanyaan Masuk", href: "/admin/pertanyaan", icon: Inbox, badge: "questions" },
   { label: "Agenda", href: "/admin/agenda", icon: Calendar },
   { label: "Kegiatan", href: "/admin/kegiatan", icon: Camera },
   { label: "E-Book", href: "/admin/ebook", icon: BookOpen },
-  { label: "Komentar", href: "/admin/komentar", icon: MessageSquare },
+  { label: "Komentar", href: "/admin/komentar", icon: MessageSquare, badge: "comments" },
   { label: "Kontributor", href: "/admin/kontributor", icon: Users },
   { label: "Halaman Statis", href: "/admin/halaman-statis", icon: FileText },
   { label: "Tautan Eksternal", href: "/admin/tautan-eksternal", icon: Link2 },
@@ -45,12 +54,21 @@ function isItemActive(pathname: string, href: string) {
   return pathname.startsWith(href);
 }
 
-function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
+function NavLinks({
+  pathname,
+  counts,
+  onNavigate,
+}: {
+  pathname: string;
+  counts: AdminNotificationCounts;
+  onNavigate?: () => void;
+}) {
   return (
     <nav className="flex flex-col gap-1">
       {navItems.map((item) => {
         const active = isItemActive(pathname, item.href);
         const Icon = item.icon;
+        const badgeCount = item.badge ? counts[item.badge] : 0;
         return (
           <Link
             key={item.href}
@@ -64,7 +82,15 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
             )}
           >
             <Icon className="size-4" />
-            {item.label}
+            <span className="flex-1">{item.label}</span>
+            {badgeCount > 0 && (
+              <span
+                className="min-w-5 rounded-full bg-primary px-1.5 py-0.5 text-center text-[11px] leading-none font-semibold text-primary-foreground"
+                aria-label={`${badgeCount} baru`}
+              >
+                {badgeCount > 99 ? "99+" : badgeCount}
+              </span>
+            )}
           </Link>
         );
       })}
@@ -111,6 +137,8 @@ function AccountFooter() {
 export function AdminSidebar() {
   const pathname = usePathname();
   const [sheetOpen, setSheetOpen] = useState(false);
+  const counts = useAdminNotifications(pathname);
+  const totalNew = counts.questions + counts.comments;
 
   return (
     <>
@@ -121,7 +149,7 @@ export function AdminSidebar() {
             Panel Admin
           </span>
         </Link>
-        <NavLinks pathname={pathname} />
+        <NavLinks pathname={pathname} counts={counts} />
         <AccountFooter />
       </aside>
 
@@ -129,9 +157,19 @@ export function AdminSidebar() {
         <div className="flex items-center gap-2">
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger
-              render={<Button variant="ghost" size="icon" aria-label="Buka menu admin" />}
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Buka menu admin"
+                  className="relative"
+                />
+              }
             >
               <Menu className="size-5" />
+              {totalNew > 0 && (
+                <span className="absolute top-1 right-1 size-2 rounded-full bg-primary" />
+              )}
             </SheetTrigger>
             <SheetContent side="left" className="w-72">
               <SheetHeader className="border-b pb-3">
@@ -143,7 +181,11 @@ export function AdminSidebar() {
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-4 px-4 pt-4 pb-6">
-                <NavLinks pathname={pathname} onNavigate={() => setSheetOpen(false)} />
+                <NavLinks
+                  pathname={pathname}
+                  counts={counts}
+                  onNavigate={() => setSheetOpen(false)}
+                />
                 <AccountFooter />
               </div>
             </SheetContent>

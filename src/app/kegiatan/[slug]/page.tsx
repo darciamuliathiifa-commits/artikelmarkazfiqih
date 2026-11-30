@@ -14,7 +14,6 @@ import { ArticleToc } from "@/components/article/article-toc";
 import { ShareButtons } from "@/components/article/share-buttons";
 import { ArticleSidebar } from "@/components/home/sidebar/article-sidebar";
 
-const FALLBACK_THUMBNAIL = "/images/banner-pattern.webp";
 
 export async function generateMetadata({
   params,
@@ -114,16 +113,18 @@ export default async function KegiatanDetailPage({
           <ShareButtons title={item.title} url={kegiatanUrl} />
         </div>
 
-        <div className="relative mt-6 aspect-16/9 w-full overflow-hidden bg-muted">
-          <Image
-            src={item.thumbnailUrl || FALLBACK_THUMBNAIL}
-            alt={item.title}
-            fill
-            sizes="(min-width: 768px) 768px, 100vw"
-            className="object-cover"
-            priority
-          />
-        </div>
+        {item.thumbnailUrl && (
+          <div className="relative mt-6 aspect-16/9 w-full overflow-hidden bg-muted">
+            <Image
+              src={item.thumbnailUrl}
+              alt={item.title}
+              fill
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+        )}
 
         <ArticleToc items={toc} />
 

@@ -8,7 +8,7 @@ import {
   searchArticlesDb,
 } from "@/db/queries/articles";
 
-export const FALLBACK_THUMBNAIL = "/images/banner-pattern.webp";
+export const FALLBACK_THUMBNAIL = "/images/thumbnail-placeholder.webp";
 // avatar-placeholder-red.png dipertahankan (isinya sama) karena path lama itu
 // sudah tersimpan di kolom avatarUrl kontributor hasil seed.
 export const FALLBACK_AVATAR = "/images/avatar-placeholder.png";
@@ -28,6 +28,9 @@ export type ArticleListItem = {
 export type ArticleSummary = ArticleListItem;
 
 export type ArticleDetail = ArticleListItem & {
+  /** Kosong jika artikel memakai thumbnail cadangan atau tanpa keterangan. */
+  thumbnailCaption: string;
+  hasThumbnail: boolean;
   content: string;
   tags: string[];
   metaDescription: string;
@@ -118,6 +121,8 @@ export async function getArticleBySlug(
 
   return {
     ...toArticleListItem(row),
+    thumbnailCaption: row.thumbnailCaption?.trim() ?? "",
+    hasThumbnail: Boolean(row.thumbnailUrl),
     content: row.content,
     tags: row.tags,
     metaDescription: row.metaDescription || row.excerpt,

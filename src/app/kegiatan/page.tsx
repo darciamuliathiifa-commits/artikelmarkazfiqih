@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Dokumentasi kegiatan dan aktivitas Markaz Fiqih.",
 };
 
-const FALLBACK_THUMBNAIL = "/images/banner-pattern.webp";
+const FALLBACK_THUMBNAIL = "/images/thumbnail-placeholder.webp";
 
 export default async function KegiatanPage() {
   const items = await getPublishedKegiatan();

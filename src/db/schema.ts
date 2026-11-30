@@ -56,6 +56,7 @@ export const articles = pgTable("articles", {
   excerpt: text("excerpt").notNull(),
   content: text("content").notNull(),
   thumbnailUrl: text("thumbnail_url"),
+  thumbnailCaption: text("thumbnail_caption"),
   categoryId: text("category_id")
     .notNull()
     .references(() => categories.id),
@@ -169,6 +170,7 @@ export const questions = pgTable("questions", {
   })
     .notNull()
     .default("belum_dijawab"),
+  isRead: boolean("is_read").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -184,6 +186,7 @@ export const comments = pgTable("comments", {
   }),
   qnaId: text("qna_id").references(() => qna.id, { onDelete: "cascade" }),
   isApproved: boolean("is_approved").notNull().default(false),
+  isRead: boolean("is_read").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

@@ -221,16 +221,25 @@ export default async function ArticlePage({
         </div>
       </div>
 
-      <div className="relative mt-6 aspect-16/9 w-full overflow-hidden bg-muted">
-        <Image
-          src={article.thumbnailUrl}
-          alt={article.title}
-          fill
-          sizes="(min-width: 768px) 768px, 100vw"
-          className="object-cover"
-          priority
-        />
-      </div>
+      {article.hasThumbnail && (
+        <figure className="mt-6">
+          <div className="relative aspect-16/9 w-full overflow-hidden bg-muted">
+            <Image
+              src={article.thumbnailUrl}
+              alt={article.thumbnailCaption || article.title}
+              fill
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+          {article.thumbnailCaption && (
+            <figcaption className="mt-2 text-center text-xs leading-relaxed text-muted-foreground italic sm:text-sm">
+              {article.thumbnailCaption}
+            </figcaption>
+          )}
+        </figure>
+      )}
 
       <ArticleToc items={toc} />
 

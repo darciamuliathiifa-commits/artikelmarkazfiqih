@@ -27,6 +27,7 @@ export default async function EditQnaPage({
   const [authors, topics] = await Promise.all([
     db.query.users.findMany({
       where: (users, { eq }) => eq(users.role, "kontributor"),
+      orderBy: (users, { asc }) => asc(users.name),
     }),
     getAllQnaTopics(),
   ]);

@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 export function ArticlePreview({
   title,
   thumbnailUrl,
+  thumbnailCaption,
   categoryName,
   authorName,
   authorAvatarUrl,
@@ -12,6 +13,7 @@ export function ArticlePreview({
 }: {
   title: string;
   thumbnailUrl: string;
+  thumbnailCaption?: string;
   categoryName?: string;
   authorName?: string;
   authorAvatarUrl?: string;
@@ -54,6 +56,11 @@ export function ArticlePreview({
             className="object-cover"
           />
         </div>
+      )}
+      {thumbnailUrl && thumbnailCaption?.trim() && (
+        <p className="mt-2 text-center text-xs text-muted-foreground italic sm:text-sm">
+          {thumbnailCaption}
+        </p>
       )}
 
       {contentHtml ? (

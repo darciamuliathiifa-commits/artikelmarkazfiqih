@@ -34,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/`, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/artikel`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/tanya-jawab`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/tanya-jawab/daftar`, changeFrequency: "daily", priority: 0.6 },
     { url: `${SITE_URL}/agenda`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE_URL}/kegiatan`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE_URL}/e-book`, changeFrequency: "weekly", priority: 0.5 },

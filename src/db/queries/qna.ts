@@ -157,6 +157,15 @@ export async function getPaginatedPublishedQna({
   return { items, page: safePage, pageSize, totalCount, totalPages };
 }
 
+/** Semua tanya jawab terbit (judul & slug saja) untuk halaman daftar lengkap. */
+export async function getAllPublishedQnaIndex() {
+  return db.query.qna.findMany({
+    where: eq(qna.isPublished, true),
+    columns: { title: true, slug: true },
+    with: { topic: { columns: { name: true, slug: true } } },
+  });
+}
+
 export async function searchQnaDb(query: string, limit = 20) {
   const trimmed = query.trim();
   if (!trimmed) return [];

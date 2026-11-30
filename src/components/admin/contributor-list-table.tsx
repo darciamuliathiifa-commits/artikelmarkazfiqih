@@ -55,7 +55,7 @@ export function ContributorListTable({
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-heading text-2xl font-bold text-foreground">
             Kelola Kontributor
@@ -80,15 +80,15 @@ export function ContributorListTable({
         <>
           <div className="flex flex-col divide-y divide-border rounded-xl border border-border sm:hidden">
             {items.map((contributor) => (
-              <div key={contributor.id} className="flex items-center gap-3 p-3">
-                <div className="relative size-10 shrink-0 overflow-hidden rounded-full bg-muted">
+              <div key={contributor.id} className="flex items-center gap-3 px-3 py-2">
+                <div className="relative size-8 shrink-0 overflow-hidden rounded-full bg-muted">
                   {contributor.avatarUrl && (
                     <Image
                       src={contributor.avatarUrl}
                       alt=""
                       fill
                       className="object-cover"
-                      sizes="40px"
+                      sizes="32px"
                     />
                   )}
                 </div>
@@ -134,16 +134,16 @@ export function ContributorListTable({
               <TableBody>
                 {items.map((contributor) => (
                   <TableRow key={contributor.id}>
-                    <TableCell>
+                    <TableCell className="py-1">
                       <div className="flex items-center gap-3">
-                        <div className="relative size-9 shrink-0 overflow-hidden rounded-full bg-muted">
+                        <div className="relative size-7 shrink-0 overflow-hidden rounded-full bg-muted">
                           {contributor.avatarUrl && (
                             <Image
                               src={contributor.avatarUrl}
                               alt=""
                               fill
                               className="object-cover"
-                              sizes="36px"
+                              sizes="28px"
                             />
                           )}
                         </div>
@@ -152,10 +152,10 @@ export function ContributorListTable({
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="py-1 text-muted-foreground">
                       {contributor.articleCount}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="py-1">
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"

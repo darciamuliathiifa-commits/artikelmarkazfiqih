@@ -65,6 +65,8 @@ export async function POST(request: Request) {
       categoryId: body.categoryId,
       authorId: body.authorId,
       thumbnailUrl: typeof body.thumbnailUrl === "string" ? body.thumbnailUrl.trim() || undefined : undefined,
+      thumbnailCaption:
+        typeof body.thumbnailCaption === "string" ? body.thumbnailCaption.trim() || undefined : undefined,
       tags: Array.isArray(body.tags) ? body.tags : undefined,
       isPublished: body.isPublished === true,
       isFeatured: body.isFeatured === true,

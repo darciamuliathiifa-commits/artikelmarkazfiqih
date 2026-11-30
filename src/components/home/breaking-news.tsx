@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -8,7 +9,12 @@ import { FollowUs } from "@/components/home/sidebar/follow-us";
 import { TrendingTopics } from "@/components/home/sidebar/trending-topics";
 import { SidebarAdBanner } from "@/components/home/sidebar/sidebar-ad-banner";
 
-export async function BreakingNews() {
+/**
+ * `belowList` dirender di kolom kiri tepat di bawah daftar artikel (dipakai
+ * untuk Tanya Jawab), supaya tidak ada ruang kosong panjang di samping
+ * sidebar desktop yang lebih tinggi dari daftar artikel.
+ */
+export async function BreakingNews({ belowList }: { belowList?: ReactNode }) {
   let articles: any[] = [];
   try {
     articles = await getLatestArticles(4);
@@ -16,10 +22,14 @@ export async function BreakingNews() {
     console.warn("BreakingNews DB query fallback:", err);
   }
 
-  if (articles.length === 0) return null;
+  if (articles.length === 0) {
+    return belowList ? (
+      <section className="mx-auto w-full max-w-5xl px-4 py-4">{belowList}</section>
+    ) : null;
+  }
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 py-3">
+    <section className="mx-auto w-full max-w-5xl px-4 pt-3 pb-6">
       <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-3">
         <h2 className="font-heading text-lg font-bold text-foreground">
           # Artikel Terbaru
@@ -34,8 +44,9 @@ export async function BreakingNews() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="flex flex-col gap-8 lg:col-span-2">
           <BreakingNewsList articles={articles} />
+          {belowList}
         </div>
 
         <aside className="hidden lg:flex lg:flex-col lg:gap-8">

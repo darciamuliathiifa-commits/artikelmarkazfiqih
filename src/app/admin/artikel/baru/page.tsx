@@ -13,7 +13,10 @@ export const metadata: Metadata = {
 export default async function NewArticlePage() {
   const [categories, authors] = await Promise.all([
     db.query.categories.findMany(),
-    db.query.users.findMany({ where: (users, { eq }) => eq(users.role, "kontributor") }),
+    db.query.users.findMany({
+      where: (users, { eq }) => eq(users.role, "kontributor"),
+      orderBy: (users, { asc }) => asc(users.name),
+    }),
   ]);
 
   return (
