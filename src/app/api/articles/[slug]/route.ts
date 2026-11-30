@@ -35,6 +35,7 @@ export async function GET(
     excerpt: article.excerpt,
     content: article.content,
     thumbnailUrl: article.thumbnailUrl,
+    thumbnailCaption: article.thumbnailCaption,
     tags: article.tags,
     views: article.views,
     publishedAt: article.publishedAt,
@@ -102,6 +103,7 @@ export async function PATCH(
   if (typeof body.categoryId === "string") data.categoryId = body.categoryId;
   if (typeof body.authorId === "string") data.authorId = body.authorId;
   if (typeof body.thumbnailUrl === "string") data.thumbnailUrl = body.thumbnailUrl.trim() || null;
+  if (typeof body.thumbnailCaption === "string") data.thumbnailCaption = body.thumbnailCaption.trim() || null;
   if (Array.isArray(body.tags)) data.tags = body.tags;
   if (typeof body.isPublished === "boolean") data.isPublished = body.isPublished;
   if (typeof body.isFeatured === "boolean") data.isFeatured = body.isFeatured;

@@ -9,7 +9,7 @@ export async function TopAuthors() {
     const contributors = await getContributorsWithCount();
     top = [...contributors]
       .sort((a, b) => b.articleCount - a.articleCount)
-      .slice(0, 4);
+      .slice(0, 3);
   } catch (err) {
     console.warn("TopAuthors DB query fallback:", err);
   }

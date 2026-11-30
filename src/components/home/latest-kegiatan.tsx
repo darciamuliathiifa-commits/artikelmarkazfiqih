@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { getFeaturedKegiatan } from "@/db/queries/kegiatan";
 import { formatDate } from "@/lib/format";
 
-const FALLBACK_THUMBNAIL = "/images/banner-pattern.webp";
+const FALLBACK_THUMBNAIL = "/images/thumbnail-placeholder.webp";
 
 export async function LatestKegiatan() {
   let items: any[] = [];
@@ -18,7 +18,7 @@ export async function LatestKegiatan() {
   if (items.length === 0) return null;
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 pt-3 pb-10">
+    <section className="mx-auto w-full max-w-5xl px-4 py-3">
       <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-3">
         <h2 className="font-heading text-lg font-bold text-foreground">
           Kegiatan

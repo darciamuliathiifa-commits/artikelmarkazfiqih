@@ -10,6 +10,8 @@ import { ShareButtons } from "@/components/article/share-buttons";
 import { personSchema, breadcrumbSchema } from "@/lib/schema";
 import { FacebookIcon } from "@/components/icons/social-icons";
 import { ArticleSidebar } from "@/components/home/sidebar/article-sidebar";
+import { sanitizeArticleContent } from "@/lib/sanitize-html";
+import { isEmptyHtml, plainTextToHtml } from "@/lib/rich-text";
 
 export async function generateMetadata({
   params,
@@ -109,9 +111,14 @@ export default async function AuthorProfilePage({
           <h1 className="font-heading text-2xl font-bold text-foreground">
             {author.name}
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            {author.longBio}
-          </p>
+          {!isEmptyHtml(author.longBio) && (
+            <div
+              className="article-content author-bio max-w-2xl"
+              dangerouslySetInnerHTML={{
+                __html: sanitizeArticleContent(plainTextToHtml(author.longBio)),
+              }}
+            />
+          )}
           <p className="text-xs font-medium text-muted-foreground">
             {articles.length} artikel dipublikasikan
           </p>

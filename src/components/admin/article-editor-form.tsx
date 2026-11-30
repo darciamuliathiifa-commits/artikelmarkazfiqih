@@ -39,6 +39,7 @@ export type ArticleFormInitialValues = {
   authorId: string;
   tags: string;
   thumbnailUrl: string;
+  thumbnailCaption: string;
   isPublished: boolean;
   isFeatured: boolean;
   metaDescription: string;
@@ -69,6 +70,9 @@ export function ArticleEditorForm({
   );
   const [tags, setTags] = useState(initialValues?.tags ?? "");
   const [thumbnailUrl, setThumbnailUrl] = useState(initialValues?.thumbnailUrl ?? "");
+  const [thumbnailCaption, setThumbnailCaption] = useState(
+    initialValues?.thumbnailCaption ?? ""
+  );
   const [metaDescription, setMetaDescription] = useState(initialValues?.metaDescription ?? "");
   const [references, setReferences] = useState(initialValues?.references ?? "");
   const [isPublished, setIsPublished] = useState(initialValues?.isPublished ?? false);
@@ -99,6 +103,7 @@ export function ArticleEditorForm({
       categoryId,
       authorId,
       thumbnailUrl: thumbnailUrl || undefined,
+      thumbnailCaption,
       metaDescription: metaDescription || undefined,
       references: references || undefined,
       tags: tags
@@ -233,6 +238,7 @@ export function ArticleEditorForm({
             <ArticlePreview
               title={title}
               thumbnailUrl={thumbnailUrl}
+              thumbnailCaption={thumbnailCaption}
               categoryName={selectedCategory?.name}
               authorName={selectedAuthor?.name}
               authorAvatarUrl={selectedAuthor?.avatarUrl ?? undefined}
@@ -379,6 +385,7 @@ export function ArticleEditorForm({
                       size="sm"
                       onClick={() => {
                         setThumbnailUrl("");
+                        setThumbnailCaption("");
                         setSaved(false);
                       }}
                     >
@@ -389,6 +396,24 @@ export function ArticleEditorForm({
                 </div>
               </div>
             </div>
+
+            {thumbnailUrl && (
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="thumbnail-caption">Keterangan Gambar Utama</Label>
+                <Input
+                  id="thumbnail-caption"
+                  value={thumbnailCaption}
+                  onChange={(event) => {
+                    setThumbnailCaption(event.target.value);
+                    setSaved(false);
+                  }}
+                  placeholder="Contoh: Suasana kajian di Masjid al-Azhar (opsional)"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Tampil di bawah gambar utama artikel.
+                </p>
+              </div>
+            )}
 
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="meta-description">Meta Deskripsi (SEO)</Label>
@@ -410,8 +435,10 @@ export function ArticleEditorForm({
       <MediaGalleryDialog
         open={galleryOpen}
         onOpenChange={setGalleryOpen}
-        onInsert={({ src }) => {
+        onInsert={({ src, alt }) => {
           setThumbnailUrl(src);
+          // Teks alt yang diisi di galeri dipakai sebagai keterangan awal.
+          if (alt.trim()) setThumbnailCaption(alt.trim());
           setSaved(false);
         }}
       />

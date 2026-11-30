@@ -1,4 +1,4 @@
-import { and, count, desc, eq } from "drizzle-orm";
+import { and, asc, count, desc, eq } from "drizzle-orm";
 
 import { db } from "@/db";
 import { articles, users } from "@/db/schema";
@@ -89,6 +89,7 @@ export async function deleteContributor(slug: string) {
 export async function getAllContributors(publishedOnly = true) {
   const contributors = await db.query.users.findMany({
     where: eq(users.role, "kontributor"),
+    orderBy: asc(users.name),
   });
 
   const counts = await db

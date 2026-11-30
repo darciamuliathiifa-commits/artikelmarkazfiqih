@@ -7,6 +7,8 @@ import {
   FileText,
   Inbox,
   Link2,
+  Bell,
+  MessageSquare,
 } from "lucide-react";
 
 import { eq, sql } from "drizzle-orm";
@@ -14,6 +16,7 @@ import { eq, sql } from "drizzle-orm";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/db";
 import { articles, qna, users, pages, questions } from "@/db/schema";
+import { getUnreadCounts } from "@/db/queries/notifications";
 
 export const metadata: Metadata = {
   title: "Panel Admin",
@@ -29,6 +32,7 @@ export default async function AdminDashboardPage() {
     [contributorCount],
     [pageCount],
     [unansweredCount],
+    unread,
   ] = await Promise.all([
     db.select({ count: sql<number>`count(*)::int` }).from(articles),
     db.select({ count: sql<number>`count(*)::int` }).from(qna),
@@ -41,7 +45,23 @@ export default async function AdminDashboardPage() {
       .select({ count: sql<number>`count(*)::int` })
       .from(questions)
       .where(eq(questions.status, "belum_dijawab")),
+    getUnreadCounts(),
   ]);
+
+  const notifications = [
+    {
+      count: unread.questions,
+      label: "pertanyaan baru masuk",
+      href: "/admin/pertanyaan",
+      icon: Inbox,
+    },
+    {
+      count: unread.comments,
+      label: "komentar baru masuk",
+      href: "/admin/komentar",
+      icon: MessageSquare,
+    },
+  ].filter((item) => item.count > 0);
 
   const statCards = [
     { label: "Artikel", value: articleCount.count, href: "/admin/artikel", icon: Newspaper },
@@ -59,6 +79,24 @@ export default async function AdminDashboardPage() {
       <p className="mb-8 text-sm text-muted-foreground">
         Ringkasan konten Markaz Fiqih.
       </p>
+
+      {notifications.length > 0 && (
+        <div className="mb-8 flex flex-col gap-2">
+          {notifications.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm transition-colors hover:bg-primary/10"
+            >
+              <Bell className="size-4 shrink-0 text-primary" />
+              <span className="flex-1 text-foreground">
+                Ada <strong>{item.count}</strong> {item.label} yang belum dibuka.
+              </span>
+              <item.icon className="size-4 shrink-0 text-muted-foreground" />
+            </Link>
+          ))}
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         {statCards.map((stat) => (

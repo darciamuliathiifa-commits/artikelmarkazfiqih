@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { getPaginatedQna, type QnaListItem } from "@/lib/data/qna";
 import { QnaCard } from "@/components/tanya-jawab/qna-card";
 
+/** Dirender di dalam kolom kiri bagian Artikel Terbaru (lihat BreakingNews). */
 export async function LatestQna() {
   let items: QnaListItem[] = [];
   try {
@@ -16,7 +17,7 @@ export async function LatestQna() {
   if (items.length === 0) return null;
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 pt-3 pb-10">
+    <section>
       <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-3">
         <h2 className="font-heading text-lg font-bold text-foreground">
           Tanya Jawab
@@ -30,7 +31,7 @@ export async function LatestQna() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-1 lg:gap-3">
         {items.map((qna) => (
           <QnaCard key={qna.slug} qna={qna} />
         ))}

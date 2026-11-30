@@ -25,7 +25,10 @@ export default async function EditArticlePage({
 
   const [categories, authors] = await Promise.all([
     db.query.categories.findMany(),
-    db.query.users.findMany({ where: (users, { eq }) => eq(users.role, "kontributor") }),
+    db.query.users.findMany({
+      where: (users, { eq }) => eq(users.role, "kontributor"),
+      orderBy: (users, { asc }) => asc(users.name),
+    }),
   ]);
 
   return (
@@ -55,6 +58,7 @@ export default async function EditArticlePage({
           authorId: article.authorId,
           tags: article.tags.join(", "),
           thumbnailUrl: article.thumbnailUrl ?? "",
+          thumbnailCaption: article.thumbnailCaption ?? "",
           isPublished: article.isPublished,
           isFeatured: article.isFeatured,
           metaDescription: article.metaDescription ?? "",

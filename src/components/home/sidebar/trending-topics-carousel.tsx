@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const FALLBACK_THUMBNAIL = "/images/banner-pattern.webp";
+const FALLBACK_THUMBNAIL = "/images/thumbnail-placeholder.webp";
 
 type TrendingCategory = {
   name: string;

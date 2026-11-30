@@ -37,6 +37,7 @@ export async function createArticle(data: {
   categoryId: string;
   authorId: string;
   thumbnailUrl?: string;
+  thumbnailCaption?: string;
   tags?: string[];
   isPublished?: boolean;
   isFeatured?: boolean;
@@ -55,6 +56,7 @@ export async function createArticle(data: {
       categoryId: data.categoryId,
       authorId: data.authorId,
       thumbnailUrl: data.thumbnailUrl,
+      thumbnailCaption: data.thumbnailCaption,
       tags: data.tags ?? [],
       isPublished: data.isPublished ?? false,
       isFeatured: data.isFeatured ?? false,
@@ -76,6 +78,7 @@ export async function updateArticle(
     categoryId?: string;
     authorId?: string;
     thumbnailUrl?: string;
+    thumbnailCaption?: string | null;
     tags?: string[];
     isPublished?: boolean;
     isFeatured?: boolean;

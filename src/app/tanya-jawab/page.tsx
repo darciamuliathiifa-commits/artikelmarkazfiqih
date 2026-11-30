@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { ListOrdered } from "lucide-react";
 
 import { getPaginatedQna } from "@/lib/data/qna";
 import { getAllQnaTopics } from "@/db/queries/qna-topics";
@@ -30,9 +32,16 @@ export default async function QnaListPage({
           <h1 className="mb-2 font-heading text-2xl font-bold text-foreground">
             Tanya Jawab
           </h1>
-          <p className="mb-6 text-sm text-muted-foreground">
+          <p className="mb-3 text-sm text-muted-foreground">
             Kumpulan tanya jawab dan fatwa seputar fiqih.
           </p>
+          <Link
+            href="/tanya-jawab/daftar"
+            className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          >
+            <ListOrdered className="size-4" />
+            Lihat daftar seluruh tanya jawab (per tema, A–Z)
+          </Link>
 
           <GlobalSearch
             showButton

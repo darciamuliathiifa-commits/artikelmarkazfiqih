@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Trash2, FileDown, Settings2 } from "lucide-react";
 
@@ -24,6 +24,7 @@ import {
 import { formatDate } from "@/lib/format";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { Question, QnaTopic } from "@/db/schema";
+import { markNotificationsRead } from "@/lib/admin-notifications";
 
 const STATUS_OPTIONS = [
   { value: "belum_dijawab", label: "Belum Dijawab" },
@@ -52,6 +53,12 @@ export function QuestionListTable({
   const [confirmTarget, setConfirmTarget] = useState<Question | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [topicFilter, setTopicFilter] = useState<string | undefined>(undefined);
+
+  // Membuka halaman ini = pertanyaan baru sudah dilihat. Label "Baru" tetap
+  // tampil sampai halaman dimuat ulang supaya admin tahu mana yang baru.
+  useEffect(() => {
+    markNotificationsRead("questions");
+  }, []);
 
   const filteredItems = useMemo(
     () =>
@@ -171,6 +178,7 @@ export function QuestionListTable({
                     <span className="font-medium text-foreground">
                       {item.name || "Anonim"}
                     </span>
+                    {!item.isRead && <Badge className="ml-2 align-middle">Baru</Badge>}
                     <span className="block text-xs text-muted-foreground">
                       {item.city} &middot; {formatDate(item.createdAt.toISOString())}
                     </span>
@@ -238,6 +246,7 @@ export function QuestionListTable({
                       <span className="font-medium text-foreground">
                         {item.name || "Anonim"}
                       </span>
+                      {!item.isRead && <Badge className="ml-2 align-middle">Baru</Badge>}
                       <span className="block text-xs text-muted-foreground">
                         {item.city}
                       </span>

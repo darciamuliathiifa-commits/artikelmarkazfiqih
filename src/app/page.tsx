@@ -9,10 +9,9 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <HeroMagazine />
-      <BreakingNews />
-      <LatestAgenda />
+      <BreakingNews belowList={<LatestQna />} />
       <LatestKegiatan />
-      <LatestQna />
+      <LatestAgenda />
       <MobileSidebarWidgets />
     </div>
   );

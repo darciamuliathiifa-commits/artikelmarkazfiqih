@@ -10,6 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { MediaGalleryDialog } from "@/components/admin/media-gallery-dialog";
+import { RichTextEditor } from "@/components/admin/rich-text-editor";
+import { plainTextToHtml } from "@/lib/rich-text";
 
 export type ContributorFormInitialValues = {
   slug: string;
@@ -29,7 +31,11 @@ export function ContributorEditorForm({
   const router = useRouter();
   const [name, setName] = useState(initialValues?.name ?? "");
   const [bio, setBio] = useState(initialValues?.bio ?? "");
-  const [longBio, setLongBio] = useState(initialValues?.longBio ?? "");
+  // Biografi lama tersimpan sebagai teks polos; ubah jadi paragraf agar bisa
+  // diedit di editor (bold, italic, daftar, dll).
+  const [longBio, setLongBio] = useState(
+    plainTextToHtml(initialValues?.longBio ?? "")
+  );
   const [avatarUrl, setAvatarUrl] = useState(initialValues?.avatarUrl ?? "");
   const [websiteUrl, setWebsiteUrl] = useState(initialValues?.websiteUrl ?? "");
   const [facebookUrl, setFacebookUrl] = useState(initialValues?.facebookUrl ?? "");
@@ -167,16 +173,17 @@ export function ContributorEditorForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="longBio">Biografi Panjang</Label>
-        <Textarea
-          id="longBio"
-          value={longBio}
-          onChange={(event) => {
-            setLongBio(event.target.value);
+        <Label>Biografi Panjang</Label>
+        <p className="text-xs text-muted-foreground">
+          Tampil di halaman profil. Gunakan tebal, miring, daftar berpoin, atau
+          subjudul supaya rapi.
+        </p>
+        <RichTextEditor
+          content={longBio}
+          onChange={(html) => {
+            setLongBio(html);
             setSaved(false);
           }}
-          rows={6}
-          placeholder="Biografi lengkap yang tampil di halaman profil"
         />
       </div>
 
